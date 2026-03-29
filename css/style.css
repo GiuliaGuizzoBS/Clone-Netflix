@@ -1,0 +1,341 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --netflix-red: #E50914;
+    --netflix-dark: #141414;
+    --netflix-gray: #808080;
+    --netflix-light: #f5f5f1;
+}
+
+html,
+body {
+    height: 100%;
+    width: 100%;
+}
+
+body {
+    font-family: 'Segoe UI', Helvetica, Arial, sans-serif;
+    background-color: var(--netflix-dark);
+    color: var(--netflix-light);
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* Main Content */
+main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    min-height: 100vh;
+}
+
+/* Title Section */
+.título {
+    padding: 0 20px 30px;
+    text-align: center;
+}
+
+.título h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--netflix-light);
+}
+
+/* Profiles Section */
+.profiles {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px;
+    width: 100%;
+}
+
+.profile-list {
+    list-style: none;
+    display: flex; /* Mudado para flex conforme seu pedido */
+    justify-content: center;
+    align-items: center;
+    gap: 30px; /* Pequeno espaço para não grudarem */
+    max-width: 1000px; /* Aumentado para caber 4 perfis lado a lado */
+    width: 100%;
+}
+
+/* Profile Card */
+.profile {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 20px;
+    border-radius: 8px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    text-decoration: none;
+}
+
+.profile:hover {
+    transform: scale(1.1);
+}
+
+.profile:focus {
+    outline: none;
+    box-shadow: 0 0 30px var(--netflix-red);
+    border-radius: 8px;
+}
+
+.profile img {
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 3px solid transparent;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.profile:hover img {
+    border-color: var(--netflix-red);
+    box-shadow: 0 0 20px rgba(229, 9, 20, 0.5);
+}
+
+.profile span {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--netflix-light);
+    text-align: center;
+    transition: color 0.3s ease;
+    text-transform: capitalize;
+}
+
+
+/* Responsivo */
+@media (max-width: 768px) {
+    .título h1 {
+        font-size: 2.5rem;
+        letter-spacing: 1px;
+    }
+
+    .profile-list {
+        display: grid; /* Força o formato de grade no tablet/mobile */
+        grid-template-columns: repeat(2, 1fr); /* Cria exatamente 2 colunas (2x2) */
+        gap: 10px;
+        max-width: 400px; /* Limita a largura para agrupar os 4 no centro */
+    }
+
+    .profile img {
+        width: 160px;
+        height: 160px;
+    }
+
+    .profile span {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .título {
+        padding: 0 20px 20px;
+    }
+
+    .título h1 {
+        font-size: 1.8rem;
+    }
+
+    .profile-list {
+        gap: 15px; /* Diminui o espaço entre eles em telas muito pequenas */
+        max-width: 300px;
+    }
+
+    .profile img {
+        width: 110px; /* Reduzido um pouco mais para caber os 2 lado a lado na tela pequena */
+        height: 110px;
+    }
+
+    .profile span {
+        font-size: 0.9rem;
+    }
+}
+
+/* =========================================
+   ESTILOS DA PÁGINA DE FILMES (LANDING)
+   ========================================= */
+
+/* Ajuste do Main para a página de navegação não ficar centralizada no meio da tela */
+main.browse-page {
+    display: block; /* Sobrescreve o flexbox da tela de perfis */
+    min-height: auto;
+    padding-bottom: 50px;
+}
+
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 4%;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    /* Degrade do topo igual ao da Netflix */
+    background: linear-gradient(to bottom, rgba(20,20,20,0.9) 10%, transparent);
+    z-index: 1000;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-left .logo {
+    color: var(--netflix-red);
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.nav-links a {
+    color: var(--netflix-light);
+    text-decoration: none;
+    font-size: 0.9rem;
+    margin-right: 15px;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--netflix-gray);
+}
+
+.nav-right .nav-profile {
+    width: 35px;
+    height: 35px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+/* Banner Principal */
+.hero-banner {
+    height: 80vh;
+    background-color: #333; /* Cor de fallback */
+    /* Imagem de fundo com degradê escuro nas laterais e na base */
+    background: linear-gradient(to right, var(--netflix-dark) 10%, transparent 60%),
+                linear-gradient(to top, var(--netflix-dark) 5%, transparent 40%),
+                url('https://images.unsplash.com/photo-1626814026160-2237a95fc5a0?q=80&w=2070&auto=format&fit=crop') no-repeat center center/cover;
+    display: flex;
+    align-items: center;
+    padding: 0 4%;
+}
+
+.hero-content {
+    max-width: 500px;
+    margin-top: 50px;
+}
+
+.hero-title {
+    font-size: 4rem;
+    margin-bottom: 15px;
+    color: var(--netflix-light);
+}
+
+.hero-desc {
+    font-size: 1.2rem;
+    line-height: 1.4;
+    margin-bottom: 25px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.btn {
+    padding: 12px 28px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+}
+
+.btn-play {
+    background-color: var(--netflix-light);
+    color: black;
+}
+
+.btn-info {
+    background-color: rgba(109, 109, 110, 0.7);
+    color: var(--netflix-light);
+}
+
+/* Carrosséis de Filmes */
+.movie-sliders {
+    margin-top: -50px; /* Puxa os filmes para cima do degradê do banner */
+    position: relative;
+    z-index: 10;
+    padding: 0 4%;
+}
+
+.slider-row {
+    margin-bottom: 40px;
+}
+
+.slider-row h2 {
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+    color: var(--netflix-light);
+}
+
+.carousel {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding: 10px 0;
+    scroll-behavior: smooth;
+}
+
+/* Ocultar barra de rolagem */
+.carousel::-webkit-scrollbar {
+    display: none;
+}
+
+.carousel img {
+    width: 250px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    border: 2px solid transparent;
+}
+
+/* Reaproveitando o efeito de hover que você fez nos perfis */
+.carousel img:hover {
+    transform: scale(1.08);
+    border-color: var(--netflix-gray);
+    z-index: 2;
+}
+
+/* Responsividade da Landing Page */
+@media (max-width: 768px) {
+    .hero-title { font-size: 2.5rem; }
+    .hero-desc { font-size: 1rem; }
+    .carousel img { width: 180px; }
+    .nav-links { display: none; /* Esconde links no mobile (igual a Netflix) */ }
+}
